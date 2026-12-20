@@ -1,0 +1,20 @@
+[Unit]
+Description=F1 Pit receiver and setup history
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=f1pit
+WorkingDirectory=/var/lib/f1pit
+EnvironmentFile=/etc/f1pit.env
+ExecStart=/usr/bin/python3 -B /opt/f1pit/pit.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
