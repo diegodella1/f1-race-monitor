@@ -1,0 +1,67 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>F1 25 · Cuaderno de pista</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#0a1018;color:#f6f8fd;font:16px system-ui;max-width:970px;padding:22px 15px 60px;color-scheme:dark}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #324253;padding-bottom:15px}b,small,h3,a{color:#abf571}small,h3,header{font:bold 12px monospace;letter-spacing:1px}h1{font-size:clamp(30px,6vw,54px);letter-spacing:-.05em;margin:18px 0 4px}p,details{color:#bcc9d7;line-height:1.55;font-size:15px}select,button,textarea{color:inherit;background:#192532;font:inherit;border:1px solid #35465a;border-radius:9px;padding:11px;width:100%;min-width:0}button,select,summary{cursor:pointer}button{width:auto;font-size:14px}button:hover{border-color:#abf571}nav{margin:15px 0;flex-wrap:wrap}nav button{flex:1}button[aria-pressed=true]{background:#abf571;color:#102110;font-weight:bold}section,details{background:#111c28;padding:15px;border-radius:13px;border:1px solid #283649}main,.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}h3{margin:0 0 9px;text-transform:uppercase}.line{border-top:1px solid #263443;padding:7px 0;font-size:15px}strong{font:700 19px monospace;white-space:nowrap}summary{font-weight:650;color:white}details{margin:10px 0}label{font-size:13px;color:#bac9d8}select{display:block;margin-top:5px;font-size:16px;color:white}textarea{margin-top:10px}#code{font:700 16px monospace;color:#abf571}#hint{border-left:3px solid #abf571;padding-left:12px}#status{font-size:13px} @media(max-width:630px){main{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}header{font-size:10px}.filters{grid-template-columns:1fr}h1{font-size:34px}}@media print{body,section,details{background:white;color:black}strong,h3,p,#code,select,button,summary{color:black}section{break-inside:avoid}nav button[aria-pressed=false],details{display:none}}
+</style>
+<header><b>/// F1 25 &nbsp; • &nbsp; PS5</b> DUALSENSE &nbsp; / &nbsp; AUTOS 2025</header>
+<h1>Cuaderno de pista</h1><p>27 trazados · 4 condiciones · 4 tipos de sesión</p>
+<div class=filters><label>Circuito<select id=track></select></label><label>Sesión<select id=mode><option>Carrera 50 %</option><option>F1 World · corta</option><option>Clasificación</option><option>Contrarreloj</option></select></label></div>
+<nav id=weather></nav>
+<div class=line><span id=code></span><button id=reset>Restablecer valores</button></div>
+<p id=hint></p>
+<details><summary>Cómo cargarlo en la Play</summary><p>En el garaje, entrá en los reglajes del auto y elegí la opción personalizada. Copiá los valores por sección y guardá el reglaje con el código verde. Elegí combustible y compuesto según la sesión. Si el evento exige un reglaje fijo, no vas a poder aplicar esta ficha. Con parque cerrado, elegí la base de carrera antes de clasificar. Usá Mixto si va a cambiar el clima.</p></details>
+<main id=grid></main>
+<details open><summary>Ajustá el auto según lo que sentís</summary><p>Probá una sola corrección por vez. Los cambios se aplican a esta ficha. Copialos al juego para probarlos.</p><select aria-label="Síntoma" id=sym><option>No dobla en curvas rápidas</option><option>Se va de cola al acelerar</option><option>Se cruza al soltar el acelerador</option><option>Bloqueo adelante sin ABS</option><option>Rebota al pisar pianos</option><option>Se va de cola en curvas rápidas</option></select><p id=fix></p><button id=apply>Aplicar a la ficha</button> <button id=undo>Deshacer</button><p id=log></p><label>Notas de esta combinación<textarea id=notes placeholder="Goma, vueltas, sensaciones…" rows=2></textarea></label><span id=status></span></details>
+<details><summary>DualSense · Cómo ir sacando las ayudas</summary><p>Probá linealidad de acelerador 30, freno 20 y dirección 10. Dejá saturaciones en 0. Subí las zonas muertas solo si hay señal en reposo. Si R2 responde demasiado tarde, bajá la linealidad de a 5.</p><p>1. Si usás asistencia de dirección o frenado, quitá una por vez. Conservá el ABS mientras practicás con el control de tracción en medio. Si ya corrés sin alguna ayuda, seguí así.</p><p>2. Practicá en Austria, seco, salida de las curvas 3 y 4. Abrí R2 progresivamente mientras enderezás el stick. Con caja manual, probá subir antes de marcha. Cuando encadenes cinco vueltas limpias, compará con control de tracción desactivado.</p><p>3. Probá sin ABS en otra tanda. Frená fuerte con el auto recto y aflojá L2 a medida que baja la velocidad y empezás a doblar. Si bloqueás, revisá en qué eje pasa antes de tocar el reparto.</p><p>Compará cinco vueltas con el mismo combustible inicial y compuesto. Tomá como referencia la mediana de los tiempos y cuántas correcciones tuviste que hacer.</p></details>
+<details><summary>Referencias y límites</summary><p>Propuestas propias sin prueba en consola. Usé valores agregados de F1Laps en seco como referencia para cada pista. Moderé diferencias extremas entre alas, suavicé la entrega con el diferencial y ajusté suspensión, frenos y presiones por sesión. Para lluvia tomé también como referencia las alas en mojado cuando había datos. Mixto, intermedias y lluvia fuerte son adaptaciones estimadas. En Zandvoort y Silverstone invertidos extrapolé desde seco.</p><p><a id=src>F1Laps · pista elegida</a> · <a href="https://help.ea.com/en/articles/f1/f1-25/car-setups-guide/">Guía de EA</a> · <a href="https://simracingsetup.com/ea-sports-f1/f1-25-controller-settings-guide/">DualSense</a></p></details>
+<script>
+const data=[["https://www.f1laps.com/f1-25/setups/australia/meta/",23,17,90,35,41,3.5,12,11,21,47.5,54,29.5,21.3,23,19],["https://www.f1laps.com/f1-25/setups/china/meta/",29,23,90,25,37,1,1,8,22,45,54,26,22,26.5,23],["https://www.f1laps.com/f1-25/setups/japan/meta/",31,12.5,100,20,41,1,1,15,22,41,54,29.5,21.7,30,23],["https://www.f1laps.com/f1-25/setups/bahrain/meta/",27,23,100,30,41,10,9,16,21,46,54.5,26.5,21.2,25,25],["https://www.f1laps.com/f1-25/setups/saudi_arabia/meta/",12,5,100,20,41,10,15,10,20,44,54,26.5,21.55,12,12],["https://www.f1laps.com/f1-25/setups/miami/meta/",12,12,100,35,40.5,6,10,10,22,47,55,29.25,21.5,12,12],["https://www.f1laps.com/f1-25/setups/imola/meta/",34,31,90,50,40,3,11.5,19,23,50,55,24.2,21.3,27,23],["https://www.f1laps.com/f1-25/setups/monaco/meta/",50,50,90,30,39,15,8,8,22,49,54,22.7,20.5,50,50],["https://www.f1laps.com/f1-25/setups/spain/meta/",36,31.5,100,30,38.5,2,6,10,20,47,54,29.5,20.9,35,32],["https://www.f1laps.com/f1-25/setups/canada/meta/",23,17.5,100,35,38,8,8,10,22,48,54,28.7,21.5,21,17],["https://www.f1laps.com/f1-25/setups/austria/meta/",22,16,100,30,39,4,6.5,8,22,47,55,29.5,21.6,24,15],["https://www.f1laps.com/f1-25/setups/silverstone/meta/",20,17,100,25,41,5,11,16.5,21,44.5,54,29.5,22,23,22],["https://www.f1laps.com/f1-25/setups/spa/meta/",6,1,100,30,40,1,5,20,22,40,54,27.4,26.5,8.5,3],["https://www.f1laps.com/f1-25/setups/hungary/meta/",49.5,47,100,27.5,41,4,9,18,21,44.5,54,27,23,48,47],["https://www.f1laps.com/f1-25/setups/netherlands/meta/",47,41,100,20,41,1,8,20,22,42,51,28.5,20.9,42,38],["https://www.f1laps.com/f1-25/setups/monza/meta/",0,0,85,30,38,5,10,9,22,48,55,28,22,0,0],["https://www.f1laps.com/f1-25/setups/azerbaijan/meta/",10,7,100,30,41,5,11,14,21,45,54,28.25,21.5,10,10.5],["https://www.f1laps.com/f1-25/setups/singapore/meta/",50,47,100,25,41,1,14,19,21,48,54,29.5,20.9,50,47],["https://www.f1laps.com/f1-25/setups/usa/meta/",36,36,100,30,41,3,9,15.5,20.5,46,54,29,20.9,39.5,36],["https://www.f1laps.com/f1-25/setups/mexico/meta/",33,23,100,27.5,38.5,1,4,20,20,43,53,28,20.9,36,36],["https://www.f1laps.com/f1-25/setups/brazil/meta/",27,20,100,25,41,3,3,18,21,41.5,52,29.5,21.3,28,23],["https://www.f1laps.com/f1-25/setups/las_vegas/meta/",1,0,100,25,37,6,5,18,24,48,54,24.5,22,10,8],["https://www.f1laps.com/f1-25/setups/qatar/meta/",37,35,100,25,41,4,6,19,21,46,53,29.5,22.6,36,36],["https://www.f1laps.com/f1-25/setups/abudhabi/meta/",25,23,100,30,41,4,5,14,20,46,54,29.5,21.3,29,27.5],["https://www.f1laps.com/f1-25/setups/netherlands_reverse/meta/",42,36,90,25,39,7,9.5,11,23,48,53,27,21.3,null,null],["https://www.f1laps.com/f1-25/setups/austria_reverse/meta/",37,14,100,20,41,17,1,11,21.5,41,54,29.5,20.5,27,20],["https://www.f1laps.com/f1-25/setups/silverstone_reverse/meta/",18,8,90,35,38,6,12,18,23,47,55,25.55,22,null,null]],names='Australia · Melbourne|China · Shanghái|Japón · Suzuka|Baréin · Sakhir|Arabia Saudita · Yeda|Miami|Imola|Mónaco|España · Barcelona|Canadá · Montreal|Austria · Spielberg|Gran Bretaña · Silverstone|Bélgica · Spa|Hungría · Hungaroring|Países Bajos · Zandvoort|Italia · Monza|Azerbaiyán · Bakú|Singapur|EE. UU. · Austin|México|Brasil · Interlagos|Las Vegas|Catar · Lusail|Abu Dabi|Zandvoort inverso|Austria inverso|Silverstone inverso'.split('|'),ids='AUS CHN JPN BHR SAU MIA IMO MON ESP CAN AUT GBR BEL HUN NED ITA AZE SIN USA MEX BRA LAS QAT ABU NER AUR GBRR'.split(' ')
+const $=x=>document.getElementById(x),cl=(x,a,b)=>Math.min(b,Math.max(a,x)),r=Math.round
+function setup(i,m,w){
+let [url,f,b,on,off,s,t,a,h,l,k,bias,p,q,wf,wb]=data[i],attack=[0,1,2,3][m],wet=w>=2,street=[6,7,9,16,17,21].includes(i)
+let front=r(Math.min(f,b+8)+[0,1,3,6][w]+cl(((wf??f)-f)*w/6,-1,2)+(attack>=2?1:0))
+front=cl(front,0,50)
+let rear=cl(r(Math.max(b+1,front-[3,2,1,0][w]-(attack>=2?1:0),Math.min(front+2,(wb??b)*w/3+b*(1-w/3)))),0,50)
+let diff=5*r((on*.4+29+attack*5-w*8-(street?5:0))/5)
+let fp=cl(p,25,29.5)-w*.4-(m===1?.3:0),rp=cl(q+.8,22,24)-w*.2-(m===1?.2:0)
+return [front,rear,diff,5*r((cl(off,30,45)+5+w*5-(attack>=2?5:0))/5),-3.5,-2,0,.1,
+r(s)-2-w+(attack>=2?2:0),cl(r(t)+1-w,2,12),cl(r(a)-w,4,14),cl(r(h)-3-w+attack,4,17),
+r(l)+[1,0,0,-1][m]+w,r(Math.max(k,45))+[2,1,0,-1][m]+w*2,
+cl(r(bias)+(street?1:0),54,56),[97,98,99,100][m]-[0,1,3,6][w],fp,fp,rp,rp]
+}
+const labels='Ala delantera|Ala trasera|Diferencial al acelerar|Diferencial al soltar|Caída delantera|Caída trasera|Divergencia delantera|Convergencia trasera|Suspensión delantera|Suspensión trasera|Barra delantera|Barra trasera|Altura delantera|Altura trasera|Reparto delantero|Presión de frenos|Delantera derecha|Delantera izquierda|Trasera derecha|Trasera izquierda'.split('|')
+let w=0,key,base,v,hist=[],change
+names.forEach((n,i)=>$('track').add(new Option(n,i)))
+$('track').selectedIndex=10
+const fmt=(j,x)=>j>=16?x.toFixed(1)+' psi':j>=4&&j<=7?x.toFixed(2)+'°':x+([2,3,14,15].includes(j)?'%':'')
+function suggest(){
+let [j,d,min,max]=[[0,1,0,50],[2,-5,10,100],[3,5,10,100],[15,-2,80,100],[8,-2,1,41],[1,1,0,50]][$('sym').selectedIndex]
+change=[j,v[j]+d]
+$('apply').disabled=change[1]<min||change[1]>max
+$('fix').textContent=$('apply').disabled?'Llegaste al límite. Probá una corrección de manejo.':labels[j]+' · '+fmt(j,v[j])+' → '+fmt(j,change[1])
+}
+function save(){
+try{localStorage.setItem('dd25-'+key,JSON.stringify([hist,$('notes').value]));$('status').textContent='Guardado en este navegador.'}catch{$('status').textContent='Guardado local bloqueado. Anotá los cambios antes de cambiar de ficha.'}}
+function draw(){
+v=base.slice()
+for(let [j,x] of hist)v[j]=x
+$('grid').innerHTML=['Aerodinámica','Transmisión','Geometría','Suspensión','Frenos','Neumáticos'].map((title,n)=>{
+let cuts=[0,2,4,8,14,16,20],start=cuts[n]
+return '<section><h3>0'+(n+1)+' / '+title+'</h3>'+v.slice(start,cuts[n+1]).map((x,k)=>'<div class=line>'+labels[start+k]+'<strong>'+(x!==base[start+k]?'<b>• </b>':'')+fmt(start+k,x)+'</strong></div>').join('')+'</section>'}).join('')
+$('log').textContent=hist.length?'• Cambios en la ficha — '+hist.map(([j,x])=>labels[j]+' '+fmt(j,x)).join(' · '):''
+$('undo').disabled=$('reset').disabled=!hist.length;suggest()
+}
+function load(){
+let i=$('track').selectedIndex,m=$('mode').selectedIndex
+base=setup(i,m,w)
+key=ids[i]+'-'+['50','FW','Q','TT'][m]+'-'+['S','M','I','L'][w]
+$('code').textContent=key
+$('weather').innerHTML=['Seco','Mixto','Intermedias','Lluvia fuerte'].map((s,k)=>'<button aria-pressed="'+(k===w)+'" onclick="w='+k+';load()">'+s+'</button>').join('')
+$('hint').textContent=['Buscá un ritmo que puedas repetir con el tanque lleno.','Probá la tracción con goma fría antes de atacar.','Si hay parque cerrado, usá la ficha de carrera.','Usá esta base para una vuelta con poco combustible.'][m]+' '+['Soltá el freno de a poco al girar.','Elegí este compromiso antes de entrar en parque cerrado.','Evitá acelerar sobre los pianos mojados.','Frená antes y enderezá el auto antes de abrir gas.'][w]+(w&&data[i][14]==null?' Lluvia estimada desde seco para este trazado.':'')
+$('src').href=data[i][0];hist=[];$('notes').value='';$('status').textContent=''
+try{let a=JSON.parse(localStorage.getItem('dd25-'+key));if(a){hist=a[0];$('notes').value=a[1]}}catch{}
+draw()}
+$('apply').onclick=()=>{if(!$('apply').disabled){hist.push(change);draw();save()}}
+$('reset').onclick=()=>{hist=[];draw();save()}
+$('undo').onclick=()=>{hist.pop();draw();save()}
+$('notes').oninput=save;$('sym').onchange=suggest;$('track').onchange=$('mode').onchange=load;load()
+</script></html>
