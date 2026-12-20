@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F1 Pit · Tandas</title>
+<style>
+*{box-sizing:border-box}body{background:#090e15;color:#f5f7ff;max-width:1060px;margin:auto;padding:22px 16px 64px;font:15px system-ui;color-scheme:dark}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #283444;padding:0 0 18px}strong{font:italic 900 26px Arial;letter-spacing:-1.5px}em,a,.lime{color:#bafa62}a{text-decoration:none}small,h3{font:600 12px monospace;letter-spacing:1px;text-transform:uppercase;color:#aabacf}
+h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em;margin:12px 0}h3{margin:0 0 12px}#link{margin-top:24px}nav{margin:15px 0;flex-wrap:wrap}
+select,button{font:inherit;background:#172230;border:1px solid #314051;padding:12px;border-radius:9px;color:inherit;cursor:pointer}select{flex:1}
+main{display:grid;grid-template-columns:290px 1fr;gap:14px}section,article{padding:18px;border-radius:15px;background:#111a27;margin-bottom:12px;border:1px solid #243243;min-width:0}aside{max-height:960px;overflow:auto}aside button{text-align:left;width:100%;margin-bottom:7px;display:grid;gap:6px}button:hover,button.active{border-color:#bafa62}b{font:600 17px monospace}p{line-height:1.55;color:#c1cede;margin:10px 0}
+.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats b{display:block;font-size:clamp(21px,4vw,36px);letter-spacing:-1px;margin-top:5px}
+article{background:#19271f;border-color:#415d34}article p{color:#edffe4;font-size:17px}
+.row{padding:8px 0;border-top:1px solid #273546;font-size:14px}.row b{white-space:nowrap}.dim{opacity:.6}.bar{flex:1;height:6px;background:#344359}.bar div{height:100%;background:#8eb9fa}#detail{min-width:0}
+@media(max-width:760px){main,.grid{display:block}aside{display:flex;gap:8px;margin-bottom:10px}aside button{min-width:212px}section,article{padding:14px}header{font-size:14px}nav{gap:6px}select{max-width:100%}}
+</style>
+<header><strong>F1 <em>PIT</em></strong><a href="/base">Reglajes base ↗</a></header>
+<div id="link"></div><h1 id="title">Mis tandas</h1>
+<nav><select aria-label="Circuito" id="track"></select><select aria-label="Clima" id="weather"></select><select aria-label="Neumático" id="tyre"></select></nav>
+<main><aside id="list"></aside><div id="detail"></div></main>
+<script>
+const $=id=>document.getElementById(id)
+const clock=x=>x==null?'—':Math.floor(Math.round(x)/60000)+':'+(Math.round(x)%60000/1000).toFixed(3).padStart(6,'0')
+let state,selected,previous
+function fill(id,all,values){
+ const el=$(id),old=el.value
+ el.replaceChildren(new Option(all,''),...values.map(x=>new Option(x,x)))
+ el.value=values.includes(old)?old:''
+ el.onchange=()=>{selected=null;render()}
+}
+function render(){
+ const {runs,labels}=state,track=$('track').value
+ $('title').textContent=track||'Mis tandas'
+ const filtered=runs.filter(r=>(!track||r.track===track)&&['weather','tyre'].every(k=>!$(k).value||r.meta[k]===$(k).value))
+ const current=filtered.find(r=>r.id===selected)||filtered[0]
+ $('list').replaceChildren()
+ for(const r of filtered){
+  let btn=document.createElement('button')
+  btn.className=current===r?'active':''
+  btn.innerHTML='<small>'+new Date(r.started*1000).toLocaleString('es-AR')+'</small><b>'+r.track+' · '+clock(r.best)+'</b>'+r.meta.weather+' / '+r.meta.tyre+' · '+r.laps.length+' v.'
+  btn.onclick=()=>{selected=r.id;render()}
+  $('list').append(btn)
+ }
+ if(!current){
+  $('detail').innerHTML='<section><h3>Sin tandas para esta selección</h3><p>En la PS5, activá la telemetría UDP, desactivá difusión y elegí la IP local de la Raspberry, puerto '+state.port+', 20 Hz. Usá formato 2025 o 2026. Completá una vuelta y cruzá la línea.</p><a href="/base">Elegir un reglaje de partida →</a></section>'
+  return
+ }
+ const {track:name,meta:m,best,median,laps,advice,id}=current
+ const older=runs.find(r=>r.id<id&&r.track===name&&r.best&&r.meta.setup&&['tyre','weather','session','formula','tc','abs'].every(k=>r.meta[k]===m[k]))
+ let delta=older&&median?(median-older.median)/1000:null
+ let html='<section><h3>'+name+' / '+m.weather+' / '+m.tyre+'</h3><div class="stats"><div><small>Mejor válida</small><b class="lime">'+clock(best)+'</b></div><div><small>Mediana</small><b>'+clock(median)+'</b></div></div>'
+ html+='<p>TC '+(['off','medio','total'][m.tc]??'—')+' · ABS '+(['off','on'][m.abs]??'—')+' · '+laps.filter(x=>x.valid).length+' válidas de '+laps.length+'</p>'
+ if(delta!==null)html+='<p>Mediana '+(delta>0?'+':'')+delta.toFixed(3)+' s frente a la tanda #'+older.id+' con igual clima, goma, ayudas y tipo de sesión. Combustible y tráfico pueden variar.</p>'
+ html+='</section><article><h3 class="lime">Próxima tanda · #'+id+'</h3><p>'+advice+'</p><small>Hipótesis para probar a mano</small></article><section><h3>Vueltas · diferencia con la mejor</h3>'
+ for(const l of laps)html+='<div class="row '+(l.valid?'':'dim')+'">V'+l.n+' <b>'+clock(l.ms)+'</b><div class="bar"><div style="width:'+(l.valid?Math.min(100,(l.ms-best)/30):0)+'%"></div></div>'+(l.valid?'+'+((l.ms-best)/1000).toFixed(3):'Excluida')+'</div>'
+ html+='</section><section><h3>Reglaje recibido'+(older?' · cambios vs. #'+older.id:'')+'</h3>'
+ if(m.setup){
+  for(const [start,end] of [[0,4],[4,8],[8,14],[14,17],[17,21]]){
+   html+='<div class="grid">'
+   for(let j=start;j<end;j++){
+    const x=m.setup[j],old=older?.meta.setup[j],diff=old!=null&&old!==x
+    html+='<div class="row">'+labels[j]+'<b class="'+(diff?'lime':'')+'">'+(diff?old+' → ':'')+x+'</b></div>'
+   }
+   html+='</div>'
+  }
+ }else html+='<p>Sin datos del auto para esta tanda.</p>'
+ $('detail').innerHTML=html+'</section>'
+}
+async function poll(){
+ try{
+  const response=await fetch('/api',{cache:'no-store'})
+  if(!response.ok)throw Error()
+  state=await response.json()
+  $('link').innerHTML=state.live?'<small class="lime">● UDP '+state.year+' · '+(state.track||'En espera')+' · V'+(state.lap||'—')+'</small>':'<small>○ Esperando PS5 · UDP '+state.port+'</small>'
+  const key=JSON.stringify(state.runs)
+  if(key!==previous){
+   fill('track','Todos los circuitos',state.tracks)
+   fill('weather','Todo clima',[...new Set(state.runs.map(r=>r.meta.weather))])
+   fill('tyre','Todas las gomas',[...new Set(state.runs.map(r=>r.meta.tyre))])
+   render();previous=key
+  }
+ }catch{$('link').textContent='Sin conexión con la Raspberry. Reintentando…'}
+ setTimeout(poll,4000)
+}
+poll()
+</script></html>
